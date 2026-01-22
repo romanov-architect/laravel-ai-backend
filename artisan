@@ -1,0 +1,50 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Laravel Artisan Command Runner
+ * Simplified version for portfolio project
+ */
+
+require __DIR__.'/vendor/autoload.php';
+
+$command = $argv[1] ?? null;
+
+if ($command === 'migrate') {
+    require __DIR__.'/app/bootstrap.php';
+    
+    echo "Running migrations...\n";
+    
+    $migrationFile = __DIR__.'/database/migrations/2024_01_01_000001_create_ai_request_logs_table.php';
+    
+    if (file_exists($migrationFile)) {
+        require $migrationFile;
+        $migration = new CreateAiRequestLogsTable();
+        $migration->up();
+        echo "Migration completed successfully!\n";
+    } else {
+        echo "Migration file not found.\n";
+        exit(1);
+    }
+} elseif ($command === 'migrate:rollback') {
+    require __DIR__.'/app/bootstrap.php';
+    
+    echo "Rolling back migrations...\n";
+    
+    $migrationFile = __DIR__.'/database/migrations/2024_01_01_000001_create_ai_request_logs_table.php';
+    
+    if (file_exists($migrationFile)) {
+        require $migrationFile;
+        $migration = new CreateAiRequestLogsTable();
+        $migration->down();
+        echo "Migration rolled back successfully!\n";
+    } else {
+        echo "Migration file not found.\n";
+        exit(1);
+    }
+} else {
+    echo "Available commands:\n";
+    echo "  migrate          Run database migrations\n";
+    echo "  migrate:rollback Rollback the last migration\n";
+}
+
